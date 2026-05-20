@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌸 Bài 15 – Học Chữ Hán (có Bút Thuận)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root{--card-bg:#fff9fb;--text:#5a3e6b;--pink:#ffb3c6;--mint:#b5ead7;--lavender:#d4b8f0;--peach:#ffd6a5;--sky:#a8d8f0;--lemon:#fff4b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Nunito',sans-serif;background:linear-gradient(135deg,#ffe4f0 0%,#eadbff 45%,#d9f3ff 100%);color:var(--text);padding:24px}
+    .wrap{max-width:1800px;margin:0 auto}
+    header{text-align:center;margin-bottom:28px}
+    header h1{font-size:2.2rem;color:#b05fa0;text-shadow:2px 2px 0 #ffd0ec;margin-bottom:6px}
+    header p{color:#9160ac;font-size:1rem}
+    .stack{display:flex;flex-direction:column;gap:22px}
+    .card{background:var(--card-bg);border:2px solid #f1d6f6;border-radius:28px;box-shadow:0 8px 24px rgba(176,120,190,.13);padding:22px;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;right:-30px;top:-28px;width:120px;height:120px;border-radius:50%;opacity:.18}
+    .card:nth-child(1)::before{background:var(--pink)}.card:nth-child(2)::before{background:var(--mint)}.card:nth-child(3)::before{background:var(--lavender)}.card:nth-child(4)::before{background:var(--peach)}.card:nth-child(5)::before{background:var(--sky)}.card:nth-child(6)::before{background:var(--lemon)}.card:nth-child(7)::before{background:var(--pink)}.card:nth-child(8)::before{background:var(--mint)}.card:nth-child(9)::before{background:var(--lavender)}.card:nth-child(10)::before{background:var(--peach)}.card:nth-child(11)::before{background:var(--sky)}.card:nth-child(12)::before{background:var(--lemon)}.card:nth-child(13)::before{background:var(--pink)}.card:nth-child(14)::before{background:var(--mint)}.card:nth-child(15)::before{background:var(--lavender)}.card:nth-child(16)::before{background:var(--peach)}.card:nth-child(17)::before{background:var(--sky)}.card:nth-child(18)::before{background:var(--lemon)}.card:nth-child(19)::before{background:var(--pink)}.card:nth-child(20)::before{background:var(--mint)}
+    .row{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+    .left{border-right:2px dashed #efd3fb;padding-right:18px;display:flex;flex-direction:column;gap:10px}
+    .left-top{display:flex;gap:16px;align-items:flex-start}
+    .hanzi-info{flex:1}
+    .hanzi-static{font-size:4.5rem;line-height:1;font-weight:800;color:#8e3b91;text-shadow:2px 2px 0 #ffd2f1;margin-bottom:8px}
+    .wide .hanzi-static{font-size:2.8rem}
+    .title{font-size:1.08rem;font-weight:800;color:#a34fa1;margin-bottom:4px}
+    .pinyin{font-size:1.18rem;font-weight:800;color:#c15abb;margin-bottom:4px}
+    .meaning{color:#875e98;font-size:.88rem;line-height:1.6}
+    .stroke-box{background:#f8f0ff;border:2px solid #e5c8f8;border-radius:18px;padding:10px;text-align:center;min-width:140px}
+    .stroke-box-title{font-size:.72rem;font-weight:800;color:#a760c4;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .writer-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .writer-single{text-align:center}
+    .writer-char-label{font-size:.7rem;color:#c07de0;font-weight:700;margin-top:3px}
+    .stroke-btn{margin-top:7px;background:linear-gradient(135deg,#e8b4ff,#c07de0);color:#fff;border:none;border-radius:999px;padding:4px 14px;font-size:.75rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;transition:opacity .2s}
+    .stroke-btn:hover{opacity:.85}
+    .lienhe{background:#f5e0ff;border-radius:12px;padding:8px 12px;font-size:.85rem;color:#7e3898;font-weight:700;line-height:1.7}
+    .lienhe span{font-size:1rem}
+    .right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .panel{border-radius:20px;padding:14px 14px 12px}
+    .panel h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:800}
+    .panel p{font-size:.9rem;line-height:1.65}
+    .radical{background:#ffe2ee}.radical h3{color:#c44e7f}
+    .lucthu{background:#e5f8df}.lucthu h3{color:#46824b}
+    .pinyinbox{background:#e2e7ff}.pinyinbox h3{color:#4962c5}
+    .history{background:#fff0d9}.history h3{color:#b56f22}
+    .tag{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.7);font-size:.78rem;font-weight:800;margin-bottom:6px;color:#7a4b90}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th,td{padding:6px;border-bottom:1px solid rgba(140,110,90,.12);text-align:left;vertical-align:top}
+    th{font-weight:800;color:#9b642c}
+    tr:last-child td{border-bottom:none}
+    .script{font-size:1.25rem;font-weight:800;color:#8f4292}
+    footer{text-align:center;margin-top:28px;color:#a578b4;font-size:.86rem}
+    @media(max-width:1300px){.right{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:900px){.row{grid-template-columns:1fr}.left{border-right:none;border-bottom:2px dashed #efd3fb;padding-right:0;padding-bottom:14px}.left-top{flex-direction:column}.right{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🌸 Bài 15 – Gặp gỡ & Di chuyển (có Bút Thuận) 🌸</h1>
+  <p>认 · 识 · 认识 · 年 · 大学 · 饭店 · 出租 · 车 · 出租车 · 一起 · 高 · 兴 · 高兴 · 听 · 飞 · 机 · 飞机</p>
+  <p style="margin-top:6px;font-size:.85rem;color:#b080c8">💡 Nhấn nút <strong>▶ Xem bút thuận</strong> để xem animation viết chữ từng nét</p>
+</header>
+<div class="stack">
+
+<!-- 认 -->
+<section class="card" id="card-认"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">认</div>
+      <div class="title">Nhận ra; biết</div>
+      <div class="pinyin">rèn</div>
+      <div class="meaning">Nghĩa: nhận biết, thừa nhận. Âm Hán Việt: <em>Nhận</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-认"></div><div class="writer-char-label">认</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('认')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>认识</span> — quen biết<br/><span>认真</span> — nghiêm túc, cẩn thận</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">讠Bộ ngôn</span> Bên trái là 讠(ngôn — lời nói). Bên phải là 人 gợi âm <em>rèn</em>. Phồn thể: 認.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 讠biểu nghĩa (nhận biết qua lời nói), 忍 biểu âm. Nhận ra điều gì đó qua ngôn ngữ → nhận biết.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>rèn</strong>, thanh 4. Âm Hán Việt: <em>Nhận</em>. Từ ghép: 认识, 认为, 认真, 承认.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">認</td><td>讠→ 言</td></tr><tr><td>Giản thể</td><td class="script">认</td><td>Giản hóa bộ ngôn</td></tr></table></div>
+</div></div></section>
+
+<!-- 识 -->
+<section class="card" id="card-识"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">识</div>
+      <div class="title">Biết; hiểu biết</div>
+      <div class="pinyin">shí / zhì</div>
+      <div class="meaning">Nghĩa: biết, nhận biết, tri thức. Âm Hán Việt: <em>Thức / Chí</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-识"></div><div class="writer-char-label">识</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('识')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>知识</span> — kiến thức<br/><span>识字</span> — biết chữ, học chữ</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">讠Bộ ngôn</span> Bên trái là 讠(ngôn). Bên phải là 只 gợi âm <em>shí</em>. Phồn thể: 識.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 讠biểu nghĩa (hiểu biết qua lời nói, học hỏi), 只 biểu âm. Tri thức đến từ ngôn ngữ và học hỏi.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>shí</strong> thanh 2 (nhận biết), <strong>zhì</strong> thanh 4 (ghi nhớ). Từ ghép: 认识, 知识, 常识.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">識</td><td>Dạng cổ phức tạp</td></tr><tr><td>Giản thể</td><td class="script">识</td><td>Giản hóa mạnh</td></tr></table></div>
+</div></div></section>
+
+<!-- 认识 -->
+<section class="card wide" id="card-认识"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">认识</div>
+      <div class="title">Quen biết; nhận ra</div>
+      <div class="pinyin">rèn shi</div>
+      <div class="meaning">Nghĩa: quen biết, làm quen, nhận ra ai đó. Âm Hán Việt: <em>Nhận thức</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-认2"></div><div class="writer-char-label">认</div></div>
+        <div class="writer-single"><div id="w-识2"></div><div class="writer-char-label">识</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('认','识')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>很高兴认识你</span> — Rất vui được quen biết bạn<br/><span>我们认识吗？</span> — Chúng ta quen nhau không?</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p>Cả hai chữ đều dùng bộ <strong>讠(ngôn)</strong>. Ghép lại thành từ chỉ sự nhận biết, làm quen — đều liên quan đến ngôn ngữ giao tiếp.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép</span> 认 (nhận ra) + 识 (biết) = nhận biết, làm quen. Đây là từ ghép đẳng lập, hai thành tố nghĩa tương đồng.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>rèn shi</strong> (识 đọc nhẹ). Từ ghép: 认识你很高兴, 不认识, 认识路.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>认</td><td class="script">認</td><td class="script">认</td></tr><tr><td>识</td><td class="script">識</td><td class="script">识</td></tr></table></div>
+</div></div></section>
+
+<!-- 年 -->
+<section class="card" id="card-年"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">年</div>
+      <div class="title">Năm (thời gian)</div>
+      <div class="pinyin">nián</div>
+      <div class="meaning">Nghĩa: năm, tuổi tác. Âm Hán Việt: <em>Niên</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-年"></div><div class="writer-char-label">年</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('年')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>今年</span> — năm nay<br/><span>明年</span> — năm sau<br/><span>去年</span> — năm ngoái</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">干 Bộ can</span> Hình cây lúa nặng hạt (禾) + người (人) — mỗi vụ thu hoạch là một năm. Hình ảnh lúa chín → chu kỳ một năm.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hội ý / Tượng hình</span> Hình gốc là lúa chín (禾) đang gặt. Mỗi mùa thu hoạch = một năm. Sau đơn giản hóa thành 年.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>nián</strong>, thanh 2. Âm Hán Việt: <em>Niên</em>. Từ ghép: 今年, 明年, 去年, 年龄, 新年.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Giáp cốt</td><td class="script">年</td><td>Hình người gánh lúa</td></tr><tr><td>Khải/Giản</td><td class="script">年</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 大学 -->
+<section class="card wide" id="card-大学"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">大学</div>
+      <div class="title">Trường đại học</div>
+      <div class="pinyin">dàxué</div>
+      <div class="meaning">Nghĩa: trường đại học. Âm Hán Việt: <em>Đại học</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-大"></div><div class="writer-char-label">大</div></div>
+        <div class="writer-single"><div id="w-学"></div><div class="writer-char-label">学</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('大','学')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>大学生</span> — sinh viên đại học<br/><span>大学校园</span> — khuôn viên đại học</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>大</strong>: bộ 大 (nhân — người dang tay), nghĩa là lớn, vĩ đại. <strong>学</strong>: bộ 子, hình trẻ học dưới mái nhà. Phồn thể: 學.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép</span> 大 (lớn, cao cấp) + 学 (học) = nơi học tập bậc cao. Cũng là tên tác phẩm kinh điển Nho gia 《大學》.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>dà</strong> thanh 4 + <strong>xué</strong> thanh 2. Từ ghép: 大学生, 上大学, 大学校.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>大</td><td class="script">大</td><td class="script">大</td></tr><tr><td>学</td><td class="script">學</td><td class="script">学</td></tr></table></div>
+</div></div></section>
+
+<!-- 饭店 -->
+<section class="card wide" id="card-饭店"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">饭店</div>
+      <div class="title">Khách sạn; nhà hàng</div>
+      <div class="pinyin">fàndiàn</div>
+      <div class="meaning">Nghĩa: khách sạn lớn; nhà hàng. Âm Hán Việt: <em>Phạn điếm</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-饭"></div><div class="writer-char-label">饭</div></div>
+        <div class="writer-single"><div id="w-店"></div><div class="writer-char-label">店</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('饭','店')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>住饭店</span> — ở khách sạn<br/><span>五星饭店</span> — khách sạn 5 sao</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>饭</strong>: bộ 饣(thực — ăn uống), phồn thể 飯. <strong>店</strong>: bộ 广(nghiễm — mái nhà rộng) + 占. Nơi có ăn uống dưới mái nhà = khách sạn.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 饭 — 饣biểu nghĩa (ăn uống), 反 biểu âm. 店 — 广biểu nghĩa (mái nhà), 占 biểu âm. Ghép: nơi ăn ở.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>fàn</strong> thanh 4 + <strong>diàn</strong> thanh 4. Từ ghép: 大饭店, 饭店预订, 酒店 (cũng = khách sạn).</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>饭</td><td class="script">飯</td><td class="script">饭</td></tr><tr><td>店</td><td class="script">店</td><td class="script">店</td></tr></table></div>
+</div></div></section>
+
+<!-- 出租 -->
+<section class="card wide" id="card-出租"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">出租</div>
+      <div class="title">Cho thuê</div>
+      <div class="pinyin">chūzū</div>
+      <div class="meaning">Nghĩa: cho thuê (phòng, xe…). Âm Hán Việt: <em>Xuất tô</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-出"></div><div class="writer-char-label">出</div></div>
+        <div class="writer-single"><div id="w-租"></div><div class="writer-char-label">租</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('出','租')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>出租车</span> — xe taxi<br/><span>出租房</span> — phòng cho thuê</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>出</strong>: bộ 凵, hình người đi ra khỏi hang. <strong>租</strong>: bộ 禾 (lúa) + 且, nghĩa gốc là nộp tô lúa. Phồn = Giản cả hai.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép</span> 出 (đưa ra ngoài) + 租 (cho thuê lấy tô) = đưa tài sản ra cho người khác thuê. Ghép đẳng lập bổ sung nghĩa.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>chū</strong> thanh 1 + <strong>zū</strong> thanh 1. Từ ghép: 出租车, 出租房, 租车, 租房.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>出</td><td class="script">出</td><td>Phồn = Giản</td></tr><tr><td>租</td><td class="script">租</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 车 -->
+<section class="card" id="card-车"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">车</div>
+      <div class="title">Xe; phương tiện</div>
+      <div class="pinyin">chē</div>
+      <div class="meaning">Nghĩa: xe (ô tô, xe đạp…). Âm Hán Việt: <em>Xa /거</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-车"></div><div class="writer-char-label">车</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('车')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>出租车</span> — taxi<br/><span>火车</span> — tàu hỏa<br/><span>地铁</span> — tàu điện ngầm</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">车 Bộ xa</span> Phồn thể 車 — tượng hình xe ngựa nhìn từ trên xuống: trục xe, bánh xe, thân xe. Giản thể 车 đơn giản hóa mạnh.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Tượng hình</span> Hình xe ngựa (車) thời cổ đại nhìn từ trên xuống — có thể thấy hai bánh xe và trục. Một trong những chữ tượng hình điển hình nhất.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>chē</strong>, thanh 1. Âm Hán Việt: <em>Xa</em>. Từ ghép: 出租车, 火车, 汽车, 自行车, 上车, 下车.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">車</td><td>Hình xe ngựa cổ</td></tr><tr><td>Giản thể</td><td class="script">车</td><td>Giản hóa mạnh</td></tr></table></div>
+</div></div></section>
+
+<!-- 出租车 -->
+<section class="card wide" id="card-出租车"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">出租车</div>
+      <div class="title">Xe taxi</div>
+      <div class="pinyin">chūzūchē</div>
+      <div class="meaning">Nghĩa: xe taxi, xe cho thuê. Âm Hán Việt: <em>Xuất tô xa</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-出3"></div><div class="writer-char-label">出</div></div>
+        <div class="writer-single"><div id="w-租3"></div><div class="writer-char-label">租</div></div>
+        <div class="writer-single"><div id="w-车3"></div><div class="writer-char-label">车</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('出','租','车')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>打出租车</span> — gọi taxi<br/><span>出租车司机</span> — tài xế taxi<br/><span>叫出租车</span> — gọi xe taxi</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p>Từ ghép 3 chữ: <strong>出</strong> (ra ngoài) + <strong>租</strong> (cho thuê) + <strong>车</strong> (xe). Cả ba bộ thủ: 凵, 禾, 车 đều liên quan đến sự dịch chuyển và dịch vụ.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép</span> Cụm danh từ: [出租] + [车] = loại xe dùng để cho thuê = taxi. Cấu trúc định ngữ + danh từ trung tâm.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>chū zū chē</strong>, ba thanh 1. Khẩu ngữ: 的士 <em>díshì</em> (từ tiếng Cantonese). Từ ghép: 出租车站, 打车.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>出</td><td class="script">出</td><td class="script">出</td></tr><tr><td>租</td><td class="script">租</td><td class="script">租</td></tr><tr><td>车</td><td class="script">車</td><td class="script">车</td></tr></table></div>
+</div></div></section>
+
+<!-- 一起 -->
+<section class="card wide" id="card-一起"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">一起</div>
+      <div class="title">Cùng nhau; cùng</div>
+      <div class="pinyin">yīqǐ</div>
+      <div class="meaning">Nghĩa: cùng nhau, cùng một lúc. Âm Hán Việt: <em>Nhất khởi</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-一"></div><div class="writer-char-label">一</div></div>
+        <div class="writer-single"><div id="w-起"></div><div class="writer-char-label">起</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('一','起')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>一起去吧！</span> — Cùng đi thôi!<br/><span>一起吃饭</span> — cùng ăn cơm</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>一</strong>: bộ 一, nét ngang đơn giản nhất = một. <strong>起</strong>: bộ 走 (đi, chạy) + 己. Phồn = Giản cả hai.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép</span> 一 (một, cùng) + 起 (đứng dậy, khởi động) = cùng nhau đứng dậy → cùng nhau làm gì đó. Phó từ chỉ sự đồng hành.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>yī</strong> thanh 1 + <strong>qǐ</strong> thanh 3. Từ ghép: 一起去, 在一起, 大家一起.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>一</td><td class="script">一</td><td>Phồn = Giản</td></tr><tr><td>起</td><td class="script">起</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 高 -->
+<section class="card" id="card-高"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">高</div>
+      <div class="title">Cao; giỏi</div>
+      <div class="pinyin">gāo</div>
+      <div class="meaning">Nghĩa: cao, cao cấp. Âm Hán Việt: <em>Cao</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-高"></div><div class="writer-char-label">高</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('高')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>高兴</span> — vui vẻ<br/><span>高中</span> — trung học phổ thông<br/><span>身高</span> — chiều cao</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">高 Bộ cao</span> Tượng hình tòa tháp cao tầng thời cổ. Phần trên là mái, giữa là cửa sổ, dưới là nền. Phồn = Giản.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Tượng hình</span> Hình ngọn tháp nhiều tầng → cao. Một trong những chữ tượng hình rõ ràng nhất, hình dạng ít thay đổi qua các thời đại.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>gāo</strong>, thanh 1. Âm Hán Việt: <em>Cao</em>. Từ ghép: 高兴, 高中, 高铁, 提高, 身高.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Giáp cốt</td><td class="script">高</td><td>Hình tháp cao cổ</td></tr><tr><td>Khải/Giản</td><td class="script">高</td><td>Phồn = Giản</td></tr></table></div>
+</div></div></section>
+
+<!-- 兴 -->
+<section class="card" id="card-兴"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">兴</div>
+      <div class="title">Vui; hứng thú</div>
+      <div class="pinyin">xīng / xìng</div>
+      <div class="meaning">Nghĩa: phấn khởi, hứng thú, thịnh vượng. Âm Hán Việt: <em>Hưng</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-兴"></div><div class="writer-char-label">兴</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('兴')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>高兴</span> — vui vẻ<br/><span>兴趣</span> — sở thích<br/><span>高兴见到你</span> — vui được gặp bạn</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">八 Bộ bát</span> Phồn thể 興 — nhiều tay cùng nhau nâng đỡ → cùng nhau vui mừng. Giản thể 兴 đơn giản hóa đáng kể.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hội ý</span> Phồn thể 興: nhiều bàn tay (臼+共) cùng nâng = sự hưng thịnh, phấn khởi. Đa âm: xīng (thịnh) / xìng (vui).</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>xīng</strong> thanh 1 (thịnh vượng), <strong>xìng</strong> thanh 4 (vui vẻ, hứng thú). Từ ghép: 高兴, 兴趣, 兴奋.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">興</td><td>Nhiều bộ phận</td></tr><tr><td>Giản thể</td><td class="script">兴</td><td>Giản hóa mạnh</td></tr></table></div>
+</div></div></section>
+
+<!-- 高兴 -->
+<section class="card wide" id="card-高兴"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">高兴</div>
+      <div class="title">Vui mừng; phấn khởi</div>
+      <div class="pinyin">gāoxìng</div>
+      <div class="meaning">Nghĩa: vui vẻ, phấn khởi, hạnh phúc. Âm Hán Việt: <em>Cao hưng</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-高2"></div><div class="writer-char-label">高</div></div>
+        <div class="writer-single"><div id="w-兴2"></div><div class="writer-char-label">兴</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('高','兴')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>很高兴认识你</span> — Rất vui được quen biết bạn<br/><span>我很高兴</span> — Tôi rất vui</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>高</strong> (cao, tốt) + <strong>兴</strong> (hứng thú, vui). Ghép lại = tâm trạng ở mức cao, phấn khởi. Tính từ/động từ tâm lý phổ biến nhất.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép đẳng lập</span> 高 (cao) + 兴 (hưng) = cảm xúc dâng cao, phấn chấn. Dùng làm tính từ hoặc động từ tâm lý.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>gāo</strong> thanh 1 + <strong>xìng</strong> thanh 4. Câu mẫu: 很高兴认识你, 我高兴得跳起来.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>高</td><td class="script">高</td><td class="script">高</td></tr><tr><td>兴</td><td class="script">興</td><td class="script">兴</td></tr></table></div>
+</div></div></section>
+
+<!-- 听 -->
+<section class="card" id="card-听"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">听</div>
+      <div class="title">Nghe</div>
+      <div class="pinyin">tīng</div>
+      <div class="meaning">Nghĩa: nghe, lắng nghe. Âm Hán Việt: <em>Thính</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-听"></div><div class="writer-char-label">听</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('听')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>听音乐</span> — nghe nhạc<br/><span>听说</span> — nghe nói<br/><span>听写</span> — nghe và viết (chính tả)</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">口 Bộ khẩu</span> Giản thể 听: 口 + 斤. Phồn thể 聽 phức tạp hơn nhiều, gồm 耳 (tai) + 壬 + 心 (tâm). Giản hóa rất mạnh.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hội ý (phồn)</span> Phồn thể 聽: tai (耳) lắng nghe bằng cả tâm (心) → nghe một cách chú tâm. Giản thể đơn giản hóa hoàn toàn hình dạng.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>tīng</strong>, thanh 1. Âm Hán Việt: <em>Thính</em>. Từ ghép: 听说, 听音乐, 听课, 听写, 好听.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">聽</td><td>耳 + 壬 + 心</td></tr><tr><td>Giản thể</td><td class="script">听</td><td>Giản hóa hoàn toàn</td></tr></table></div>
+</div></div></section>
+
+<!-- 飞 -->
+<section class="card" id="card-飞"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">飞</div>
+      <div class="title">Bay</div>
+      <div class="pinyin">fēi</div>
+      <div class="meaning">Nghĩa: bay, di chuyển nhanh. Âm Hán Việt: <em>Phi</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-飞"></div><div class="writer-char-label">飞</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('飞')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>飞机</span> — máy bay<br/><span>飞快</span> — rất nhanh<br/><span>起飞</span> — cất cánh</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">飞 Bộ phi</span> Phồn thể 飛 — tượng hình con chim đang dang cánh bay. Giản thể 飞 đơn giản hóa còn 3 nét. Phồn → Giản thay đổi rất lớn.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Tượng hình</span> Phồn thể 飛: hình con chim tung cánh bay lên. Là một trong những chữ tượng hình động, thể hiện chuyển động trong hình dạng.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>fēi</strong>, thanh 1. Âm Hán Việt: <em>Phi</em>. Từ ghép: 飞机, 飞快, 起飞, 飞翔, 飞行员.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">飛</td><td>Hình chim dang cánh</td></tr><tr><td>Giản thể</td><td class="script">飞</td><td>Chỉ còn 3 nét</td></tr></table></div>
+</div></div></section>
+
+<!-- 机 -->
+<section class="card" id="card-机"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">机</div>
+      <div class="title">Máy; cơ hội</div>
+      <div class="pinyin">jī</div>
+      <div class="meaning">Nghĩa: máy móc, thiết bị; cơ hội. Âm Hán Việt: <em>Cơ</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap"><div class="writer-single"><div id="w-机"></div><div class="writer-char-label">机</div></div></div>
+      <button class="stroke-btn" onclick="animateAll('机')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>飞机</span> — máy bay<br/><span>手机</span> — điện thoại di động<br/><span>电脑/电脑</span> — máy tính</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><span class="tag">木 Bộ mộc</span> Phồn thể 機 — bộ 木 (gỗ) + 幾 biểu âm. Nghĩa gốc: khung cửi dệt vải bằng gỗ → máy móc. Giản thể 机 đơn giản hóa phần biểu âm.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Hình thanh</span> 木 biểu nghĩa (đồ vật bằng gỗ, máy móc), 幾 biểu âm. Nghĩa mở rộng: máy móc nói chung, thiết bị, cơ hội.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>jī</strong>, thanh 1. Âm Hán Việt: <em>Cơ</em>. Từ ghép: 飞机, 手机, 机会, 司机, 机场.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Thể</th><th>Dạng</th><th>Ghi chú</th></tr><tr><td>Phồn thể</td><td class="script">機</td><td>Khung cửi gỗ</td></tr><tr><td>Giản thể</td><td class="script">机</td><td>Giản hóa phần âm</td></tr></table></div>
+</div></div></section>
+
+<!-- 飞机 -->
+<section class="card wide" id="card-飞机"><div class="row"><div class="left">
+  <div class="left-top">
+    <div class="hanzi-info">
+      <div class="hanzi-static">飞机</div>
+      <div class="title">Máy bay</div>
+      <div class="pinyin">fēijī</div>
+      <div class="meaning">Nghĩa: máy bay. Âm Hán Việt: <em>Phi cơ</em>.</div>
+    </div>
+    <div class="stroke-box">
+      <div class="stroke-box-title">✍️ Bút thuận</div>
+      <div class="writer-wrap">
+        <div class="writer-single"><div id="w-飞2"></div><div class="writer-char-label">飞</div></div>
+        <div class="writer-single"><div id="w-机2"></div><div class="writer-char-label">机</div></div>
+      </div>
+      <button class="stroke-btn" onclick="animateAll('飞','机')">▶ Xem bút thuận</button>
+    </div>
+  </div>
+  <div class="lienhe">🔗 Liên hệ:<br/><span>坐飞机</span> — đi máy bay<br/><span>飞机场</span> — sân bay<br/><span>起飞</span> — cất cánh<br/><span>降落</span> — hạ cánh</div>
+</div><div class="right">
+  <div class="panel radical"><h3>🌿 Bộ thủ</h3><p><strong>飞</strong> (bay) + <strong>机</strong> (máy móc) = máy móc biết bay = máy bay. Cách đặt tên trực tiếp, dễ nhớ. Tiếng Việt gốc Hán cũng dùng <em>Phi cơ</em>.</p></div>
+  <div class="panel lucthu"><h3>✨ Lục thư</h3><p><span class="tag">Từ ghép chính phụ</span> 飞 (định ngữ — bay) + 机 (danh từ trung tâm — máy) = máy bay. Cấu trúc định ngữ + trung tâm từ điển hình.</p></div>
+  <div class="panel pinyinbox"><h3>🎵 Pinyin</h3><p><strong>fēi jī</strong>, hai thanh 1. Từ ghép: 坐飞机, 飞机场, 飞机票, 航班.</p></div>
+  <div class="panel history"><h3>📜 Lịch sử</h3><table><tr><th>Chữ</th><th>Phồn thể</th><th>Giản thể</th></tr><tr><td>飞</td><td class="script">飛</td><td class="script">飞</td></tr><tr><td>机</td><td class="script">機</td><td class="script">机</td></tr></table></div>
+</div></div></section>
+
+</div><!-- .stack -->
+<footer>🌸 Bài 15 – Gặp gỡ &amp; Di chuyển · Hanzi Writer © 2024 · Thiết kế cho lớp B2B-LCĐ6 🌸</footer>
+</div><!-- .wrap -->
+
+<script>
+const writers = {};
+const writerIds = {
+  '认': ['w-认'], '识': ['w-识'],
+  '认2': ['w-认2'], '识2': ['w-识2'],
+  '年': ['w-年'],
+  '大': ['w-大'], '学': ['w-学'],
+  '饭': ['w-饭'], '店': ['w-店'],
+  '出': ['w-出'], '租': ['w-租'],
+  '车': ['w-车'],
+  '出3': ['w-出3'], '租3': ['w-租3'], '车3': ['w-车3'],
+  '一': ['w-一'], '起': ['w-起'],
+  '高': ['w-高'], '兴': ['w-兴'],
+  '高2': ['w-高2'], '兴2': ['w-兴2'],
+  '听': ['w-听'],
+  '飞': ['w-飞'], '机': ['w-机'],
+  '飞2': ['w-飞2'], '机2': ['w-机2']
+};
+
+const charMap = {
+  'w-认':'认','w-识':'识','w-认2':'认','w-识2':'识',
+  'w-年':'年','w-大':'大','w-学':'学',
+  'w-饭':'饭','w-店':'店',
+  'w-出':'出','w-租':'租','w-车':'车',
+  'w-出3':'出','w-租3':'租','w-车3':'车',
+  'w-一':'一','w-起':'起',
+  'w-高':'高','w-兴':'兴',
+  'w-高2':'高','w-兴2':'兴',
+  'w-听':'听',
+  'w-飞':'飞','w-机':'机',
+  'w-飞2':'飞','w-机2':'机'
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  for (const [id, char] of Object.entries(charMap)) {
+    if (document.getElementById(id)) {
+      writers[id] = HanziWriter.create(id, char, {
+        width: 80, height: 80, padding: 5,
+        showOutline: true, strokeColor: '#8e3b91',
+        outlineColor: '#e5c8f8', drawingColor: '#c07de0'
+      });
+    }
+  }
+});
+
+function animateAll(...chars) {
+  const allIds = Object.entries(charMap);
+  const matchIds = allIds.filter(([id, c]) => chars.includes(c));
+  const grouped = {};
+  chars.forEach(c => { grouped[c] = matchIds.filter(([id, mc]) => mc === c).map(([id]) => id); });
+  // find the button's card context — animate only writers in visible proximity
+  // Simple: animate all matching writers
+  matchIds.forEach(([id]) => {
+    if (writers[id]) writers[id].animateCharacter();
+  });
+}
+</script>
+</body>
+</html>
